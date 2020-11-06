@@ -15,10 +15,10 @@ change config file as following and add lines
 
 
 
-vi /etc/zabbix/zabbix_server.conf
+`nano /etc/zabbix/zabbix_server.conf`
 
-StartSNMPTrapper=1
-SNMPTrapperFile=/tmp/zabbix_traps.tmp 
+`StartSNMPTrapper=1`
+`SNMPTrapperFile=/tmp/zabbix_traps.tmp `
 
 
 
