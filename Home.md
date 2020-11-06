@@ -3,7 +3,7 @@ install snmp
 `yum install -y net-snmp-utils net-snmp`
 
 
-change config file as following
+change config file as following and add lines
 
 `sudo nano /etc/snmp/snmptrapd.conf`
 
