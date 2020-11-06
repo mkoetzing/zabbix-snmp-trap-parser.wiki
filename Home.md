@@ -62,3 +62,38 @@ set correct line-ending
 # check if correct
 
 `systemctl status snmptrapd`
+
+
+
+
+
+
+
+
+
+
+
+
+# SNMP trap transmission file rotation (optional)
+Create a directory to store the data.
+
+`mkdir -p /var/log/zabbix_traps_archive`
+
+`chmod 777 /var/log/zabbix_traps_archive`
+
+Add below contents to /etc/logrotate.d/zabbix_traps.
+
+/tmp/zabbix_traps.tmp {
+    weekly
+    size 10M
+    compress
+    compresscmd /usr/bin/bzip2
+    compressoptions -9
+    notifempty
+    dateext
+    dateformat -%Y%m%d
+    missingok
+    olddir /var/log/zabbix_traps_archive
+    maxage 365
+    rotate 10
+}
