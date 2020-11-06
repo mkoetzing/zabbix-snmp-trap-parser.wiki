@@ -54,11 +54,11 @@ set correct line-ending
 
 
 
-test snmptraps
+# test snmptraps
 
 `snmptrap -v 1 -c public 127.0.0.1 '.1.3.6.1.6.3.1.1.5.4' '0.0.0.0' 6 33 '55'  .1.3.6.1.6.3.1.1.5.4 s "eth0"`
 
 
-check if correct
+# check if correct
 
 `systemctl status snmptrapd`
