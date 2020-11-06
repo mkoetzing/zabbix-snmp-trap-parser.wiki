@@ -1,9 +1,9 @@
-install snmp
+# install snmp
 
 `yum install -y net-snmp-utils net-snmp`
 
 
-change config file as following and add lines
+# change config file as following and add lines
 
 `sudo nano /etc/snmp/snmptrapd.conf`
 
@@ -14,19 +14,26 @@ change config file as following and add lines
 `traphandle default /usr/bin/bash /usr/bin/snmpparser.sh`
 
 
+# Enable Zabbix SNMP trapper in Zabbix server configuration.
 
 `nano /etc/zabbix/zabbix_server.conf`
 
 `StartSNMPTrapper=1`
+
 `SNMPTrapperFile=/tmp/zabbix_traps.tmp `
 
 
 
+# Setting snmptrapd to start on reboot.
 
 `chkconfig snmptrapd on`
+
 `service snmptrapd restart`
 
-make the snmpparser.sh executable 
+
+
+
+# make the snmpparser.sh executable 
 
 `chmod +x /usr/bin/snmpparser.sh`
 
@@ -41,7 +48,7 @@ set correct line-ending
 
 
 
-restart everything
+# restart everything
 
 `systemctl restart zabbix-server.service snmptrapd.service`
 
