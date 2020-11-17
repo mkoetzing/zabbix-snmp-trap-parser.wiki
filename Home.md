@@ -101,3 +101,11 @@ Add below contents to /etc/logrotate.d/zabbix_traps.
     rotate 10
 }
 ```
+
+
+
+
+
+For zabbix to read the snmp message correctly it has to start with this line (given that the server listens on this interface):
+
+'13:11:17 2020/11/17 ZBXTRAP 127.0.0.1'
